@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Plus } from "lucide-react";
 import { useCart } from "../cart/context";
 import CartProvider from "../cart/context";
+import { isSoldOut } from "../../lib/soldOut";
 /* Toast (top-right, auto hide) */
 const Toast = ({ open, onClose, message }) => {
   useEffect(() => {
@@ -68,7 +69,9 @@ export default function ProductDetail({ product }) {
   const imgs = product?.images ?? [];
   const active = useMemo(() => imgs[Math.min(activeIdx, imgs.length - 1)] ?? null, [imgs, activeIdx]);
 
+  const soldOut = isSoldOut(product?.id);
   const onAdd = () => {
+    if (soldOut) return;
     addItem({
       id: product.id,
       name: product.name,
@@ -162,6 +165,14 @@ export default function ProductDetail({ product }) {
                 <div className="bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-[26px] font-extrabold text-transparent">
                   ${Number(product.price).toFixed(2).replace(/\.00$/, "")}
                 </div>
+                {soldOut ? (
+                  <button
+                    disabled
+                    className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-4 py-2.5 text-[14px] font-extrabold text-zinc-400"
+                  >
+                    Sold out
+                  </button>
+                ) : (
                 <button
                   onClick={onAdd}
                   className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-amber-400 to-orange-400 px-4 py-2.5 text-[14px] font-extrabold text-zinc-900 shadow-[0_8px_22px_rgba(212,163,115,.25)]"
@@ -169,6 +180,7 @@ export default function ProductDetail({ product }) {
                   <Plus className="h-4 w-4" />
                   Add to cart
                 </button>
+                )}
                 <a
                   href="/cart"
                   className="ml-1 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-[13px] font-extrabold text-zinc-100 hover:bg-white/10"

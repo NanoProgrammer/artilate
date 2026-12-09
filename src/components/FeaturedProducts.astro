@@ -1,6 +1,7 @@
 ---
 // FeaturedProducts4.astro — responsive AVIF/WebP sin JPG
 import { CATALOG } from "../lib/catalog";
+import { isSoldOut } from "../lib/soldOut";
 
 const items = {
   spotlight:  { name: "Heart Box — 30 Bonbons", slug: "heart-gift-box",               imgBase: "/images/heart-30",     tag: "Gift Favorite" },
@@ -73,9 +74,19 @@ const whWide   = { w: 1400, h: 1120 };   // ~5:4
           View Product
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <button type="button" data-add-to-cart={cartData(items.spotlight.slug)} class="add-to-cart inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold bg-amber-400 text-stone-900 hover:bg-amber-300 transition-colors duration-300">
-          Add to Cart
-        </button>
+        {isSoldOut(items.spotlight.slug) ? (
+
+          <span class="inline-flex cursor-not-allowed items-center rounded-xl px-3.5 py-2 text-sm font-semibold bg-white/10 text-white/50 border border-white/15">Sold out</span>
+
+        ) : (
+
+          <button type="button" data-add-to-cart={cartData(items.spotlight.slug)} class="add-to-cart inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold bg-amber-400 text-stone-900 hover:bg-amber-300 transition-colors duration-300">
+
+            Add to Cart
+
+          </button>
+
+        )}
       </div>
     </div>
 
@@ -117,9 +128,19 @@ const whWide   = { w: 1400, h: 1120 };   // ~5:4
             View Product
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-        <button type="button" data-add-to-cart={cartData(items.topWide.slug)} class="add-to-cart inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold bg-amber-400 text-stone-900 hover:bg-amber-300 transition-colors duration-300">
-          Add to Cart
-        </button>
+        {isSoldOut(items.topWide.slug) ? (
+
+          <span class="inline-flex cursor-not-allowed items-center rounded-xl px-3.5 py-2 text-sm font-semibold bg-white/10 text-white/50 border border-white/15">Sold out</span>
+
+        ) : (
+
+          <button type="button" data-add-to-cart={cartData(items.topWide.slug)} class="add-to-cart inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold bg-amber-400 text-stone-900 hover:bg-amber-300 transition-colors duration-300">
+
+            Add to Cart
+
+          </button>
+
+        )}
         </div>
       </div>
 
@@ -159,9 +180,19 @@ const whWide   = { w: 1400, h: 1120 };   // ~5:4
               View Product
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-        <button type="button" data-add-to-cart={cartData(items.bottomLeft.slug)} class="add-to-cart inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold bg-amber-400 text-stone-900 hover:bg-amber-300 transition-colors duration-300">
-          Add to Cart
-        </button>
+        {isSoldOut(items.bottomLeft.slug) ? (
+
+          <span class="inline-flex cursor-not-allowed items-center rounded-xl px-3.5 py-2 text-sm font-semibold bg-white/10 text-white/50 border border-white/15">Sold out</span>
+
+        ) : (
+
+          <button type="button" data-add-to-cart={cartData(items.bottomLeft.slug)} class="add-to-cart inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold bg-amber-400 text-stone-900 hover:bg-amber-300 transition-colors duration-300">
+
+            Add to Cart
+
+          </button>
+
+        )}
           </div>
         </div>
 
@@ -198,9 +229,19 @@ const whWide   = { w: 1400, h: 1120 };   // ~5:4
               View Product
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-        <button type="button" data-add-to-cart={cartData(items.bottomRight.slug)} class="add-to-cart inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold bg-amber-400 text-stone-900 hover:bg-amber-300 transition-colors duration-300">
-          Add to Cart
-        </button>
+        {isSoldOut(items.bottomRight.slug) ? (
+
+          <span class="inline-flex cursor-not-allowed items-center rounded-xl px-3.5 py-2 text-sm font-semibold bg-white/10 text-white/50 border border-white/15">Sold out</span>
+
+        ) : (
+
+          <button type="button" data-add-to-cart={cartData(items.bottomRight.slug)} class="add-to-cart inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold bg-amber-400 text-stone-900 hover:bg-amber-300 transition-colors duration-300">
+
+            Add to Cart
+
+          </button>
+
+        )}
           </div>
         </div>
 

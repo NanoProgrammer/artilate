@@ -1,4 +1,5 @@
 ---
+import { isSoldOut } from "../../../lib/soldOut";
 // src/pages/shop/[id].astro
 import Layout from "../../../layouts/Layout.astro";
 import ContextProduct from "../../../components/shop/contextProduct.jsx";
@@ -920,7 +921,7 @@ const sizesThumb = "(max-width: 640px) 33vw, (max-width: 1024px) 200px, 320px";
           brand: { "@type": "Brand", name: "Artilate" },
           offers: {
             "@type": "Offer",
-            availability: "https://schema.org/InStock",
+            availability: isSoldOut(product.id) ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
             priceCurrency: "CAD",
             price: product.price,
             url: new URL(`/shop/${product.id}`, Astro.site ?? "https://artilate.ca").toString(),

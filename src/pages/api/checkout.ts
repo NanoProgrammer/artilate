@@ -4,6 +4,7 @@ export const prerender = false;
 import type { APIRoute } from "astro";
 import Stripe from "stripe";
 import { CATALOG } from "../../lib/catalog";
+import { isSoldOut } from "../../lib/soldOut";
 
 const stripe = new Stripe(import.meta.env.STRIPE_SECRET_KEY as string);
 
@@ -110,6 +111,13 @@ export const POST: APIRoute = async ({ request }) => {
       const p = CATALOG[id];
       if (!p) {
         return new Response(JSON.stringify({ error: `Product not found: ${id}` }), {
+          status: 400,
+          headers: { "Content-Type": "application/json" },
+        });
+      }
+
+      if (isSoldOut(id)) {
+        return new Response(JSON.stringify({ error: `${p.name} is sold out. Please remove it from your cart.` }), {
           status: 400,
           headers: { "Content-Type": "application/json" },
         });

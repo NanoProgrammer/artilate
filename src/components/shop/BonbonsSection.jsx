@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Plus, Check, Info, Sparkles, Crown } from "lucide-react";
 import { useCart } from "../cart/context";
+import { isSoldOut } from "../../lib/soldOut";
 
 
 /* ---------- Toast ---------- */
@@ -217,12 +218,18 @@ function FeaturedCard({ p, onAdd, onOpen }) {
         </div>
 
         {/* Add */}
+        {isSoldOut(p.id) ? (
+          <button disabled className="inline-flex cursor-not-allowed items-center gap-2 rounded-xl border border-white/15 bg-white/10 px-3 py-1.5 text-[12.5px] font-extrabold text-zinc-400">
+            Sold out
+          </button>
+        ) : (
         <button
           onClick={onAdd}
           className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-br from-amber-400 to-orange-400 px-3 py-1.5 text-[12.5px] font-extrabold text-zinc-900 shadow-[0_8px_24px_rgba(212,163,115,.28)] active:translate-y-[1px]"
         >
           <Plus className="h-4 w-4" /> Add
         </button>
+        )}
 
         {/* Discover a la derecha */}
         <button
@@ -265,9 +272,15 @@ function CompactCard({ p, onAdd, onOpen }) {
 
       <div className="flex items-center gap-2.5 border-t border-white/10 bg-black/60 px-3.5 py-3">
         <div className="bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-[17px] font-extrabold text-transparent">${Number(p.price).toFixed(2).replace(/\.00$/, "")}</div>
+        {isSoldOut(p.id) ? (
+          <button disabled className="inline-flex cursor-not-allowed items-center gap-1.5 rounded-lg border border-white/15 bg-white/10 px-3 py-1.5 text-[12px] font-extrabold text-zinc-400">
+            Sold out
+          </button>
+        ) : (
         <button onClick={onAdd} className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-br from-amber-400 to-orange-400 px-3 py-1.5 text-[12px] font-extrabold text-zinc-900 shadow-[0_6px_18px_rgba(212,163,115,.22)]">
           <Plus className="h-4 w-4" /> Add
         </button>
+        )}
         {/* BOTÓN DISCOVER (sustituye flecha) */}
         <button
           onClick={onOpen}
@@ -289,6 +302,7 @@ export default function BarsSection() {
   const [msg, setMsg] = useState("");
 
   const handleAdd = (p) => {
+    if (isSoldOut(p.id)) return;
     addItem({ id: p.id, name: p.name, price: p.price, image: p.img, slug: p.slug, pieces: p.pieces, type: "bonbon-box" });
     setMsg(`${p.name} was added to your cart.`);
     setOpen(true);
